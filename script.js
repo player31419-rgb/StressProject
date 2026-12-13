@@ -56,6 +56,6 @@ function showPage(pageId, clickedTab) {
                 newPage.classList.remove("fade-in");
             }, 500);
 
-        }, 800);
+        }, 600);
     }
 }
