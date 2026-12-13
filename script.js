@@ -1,38 +1,53 @@
+
 function showPage(pageId, clickedTab) {
 
     let pages = document.querySelectorAll(".page");
+    let currentPage = document.querySelector(".page.active");
 
-    // Hide all pages
-    for (let i = 0; i < pages.length; i++) {
-        pages[i].style.display = "none";
-        pages[i].classList.remove("fade-in");
+    // If already on this page, do nothing
+    if (currentPage && currentPage.id === pageId) {
+        return;
     }
 
-    // Show the selected page
-    let page = document.getElementById(pageId);
+    // Fade out the current page first
+    if (currentPage) {
+        currentPage.classList.add("fade-out");
 
-    if (page) {
-        page.style.display = "flex";
+        setTimeout(function() {
 
-        // Restart the fade animation
-        void page.offsetWidth;
-        page.classList.add("fade-in");
-    }
+            currentPage.style.display = "none";
+            currentPage.classList.remove("active");
+            currentPage.classList.remove("fade-out");
 
-    // Update sidebar buttons
-    let tabs = document.querySelectorAll(".tab");
+            // Show the new page
+            let newPage = document.getElementById(pageId);
 
-    for (let i = 0; i < tabs.length; i++) {
-        tabs[i].classList.remove("active");
-    }
+            newPage.style.display = "flex";
+            newPage.classList.add("active");
+            newPage.classList.add("fade-in");
 
-    if (clickedTab) {
-        clickedTab.classList.add("active");
-    } else {
-        for (let i = 0; i < tabs.length; i++) {
-            if (tabs[i].getAttribute("onclick").includes(pageId)) {
-                tabs[i].classList.add("active");
+            // Update sidebar buttons
+            let tabs = document.querySelectorAll(".tab");
+
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
             }
-        }
+
+            if (clickedTab) {
+                clickedTab.classList.add("active");
+            } else {
+                for (let i = 0; i < tabs.length; i++) {
+                    if (tabs[i].getAttribute("onclick").includes(pageId)) {
+                        tabs[i].classList.add("active");
+                    }
+                }
+            }
+
+            setTimeout(function() {
+                newPage.classList.remove("fade-in");
+            }, 500);
+
+        }, 400);
+
     }
 }
