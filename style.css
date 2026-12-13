@@ -202,3 +202,20 @@ main {
         font-size: 28px;
     }
 }
+/* FADE ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page.fade-in .content,
+.page.fade-in .products {
+    animation: fadeIn 0.5s ease;
+}
