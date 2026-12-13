@@ -1,11 +1,11 @@
-
 function showPage(pageId, clickedTab) {
 
-    // Hide all pages
     let pages = document.querySelectorAll(".page");
 
+    // Hide all pages
     for (let i = 0; i < pages.length; i++) {
         pages[i].style.display = "none";
+        pages[i].classList.remove("fade-in");
     }
 
     // Show the selected page
@@ -13,6 +13,10 @@ function showPage(pageId, clickedTab) {
 
     if (page) {
         page.style.display = "flex";
+
+        // Restart the fade animation
+        void page.offsetWidth;
+        page.classList.add("fade-in");
     }
 
     // Update sidebar buttons
@@ -22,7 +26,6 @@ function showPage(pageId, clickedTab) {
         tabs[i].classList.remove("active");
     }
 
-    // Highlight the selected tab
     if (clickedTab) {
         clickedTab.classList.add("active");
     } else {
