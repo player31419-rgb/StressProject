@@ -95,7 +95,7 @@ main {
 
 /* FADE IN */
 .page.fade-in {
-    animation: fadeIn 0.5s ease;
+    animation: fadeIn 0.4s ease;
 }
 
 @keyframes fadeIn {
