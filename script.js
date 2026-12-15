@@ -66,6 +66,6 @@ function showPage(pageId, clickedTab) {
         // Remove fade-in class after animation
         setTimeout(function() {
             newPage.classList.remove("fade-in");
-        }, 500);
+        }, 400);
     }
 }
